@@ -1,0 +1,9 @@
+---
+import { statuses } from '../content.config';
+interface Props { status: keyof typeof statuses }
+const { status } = Astro.props;
+const color = { implementado: 'bg-ok', laboratorio: 'bg-lab', estudo: 'bg-study', rascunho: 'bg-line border border-muted/40' }[status];
+---
+<span class="inline-flex items-center gap-2 font-mono text-xs text-muted">
+  <span class={`size-2 rounded-full ${color}`} aria-hidden="true"></span>{statuses[status]}
+</span>

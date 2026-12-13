@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { skillGroups, levels } from '../data/skills';
+---
+<Base title="Competências" description="Tecnologias organizadas por categoria e nível de experiência.">
+  <Section eyebrow="Competências" title="Tecnologias por categoria">
+    <ul class="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" aria-label="Legenda dos níveis">
+      {Object.values(levels).map((l) => <li class="flex items-center gap-2"><span class={`size-2 rounded-full ${l.color}`} aria-hidden="true"></span>{l.label}</li>)}
+    </ul>
+    <div class="grid gap-5 md:grid-cols-2">
+      {skillGroups.map((g) => (
+        <section class="rounded-lg border border-line bg-surface p-6" aria-labelledby={`g-${g.slug}`}>
+          <h2 id={`g-${g.slug}`} class="font-semibold">{g.title}</h2>
+          <ul class="mt-4 divide-y divide-line">
+            {g.items.map((s) => (
+              <li class="flex items-center justify-between py-2.5 text-sm">
+                <span>{s.name}</span>
+                <span class="flex items-center gap-2 font-mono text-[11px] text-muted">
+                  <span class={`size-2 rounded-full ${levels[s.level].color}`} aria-hidden="true"></span>{levels[s.level].label}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </Section>
+</Base>

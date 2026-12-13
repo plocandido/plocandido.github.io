@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { categories } from '../../content.config';
+const projects = (await getCollection('projetos')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projetos" description="Projetos de infraestrutura, dados, observabilidade e automação.">
+  <Section eyebrow="Projetos" title="Catálogo de projetos">
+    <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+      <button type="button" data-filter="" aria-pressed="true" class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink">Todos</button>
+      {categories.map((c) => <button type="button" data-filter={c} aria-pressed="false" class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink">{c}</button>)}
+    </div>
+    <ul id="lista" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((p) => <li data-category={p.data.category}><ProjectCard project={p} /></li>)}
+    </ul>
+    <p id="vazio" class="hidden py-10 text-center text-muted" role="status">Nenhum projeto nesta categoria ainda.</p>
+  </Section>
+</Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLLIElement>('#lista > li');
+  const empty = document.getElementById('vazio')!;
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let shown = 0;
+    items.forEach((li) => { const ok = !f || li.dataset.category === f; li.hidden = !ok; if (ok) shown++; });
+    empty.classList.toggle('hidden', shown > 0);
+  }));
+</script>

@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Status from '../../components/Status.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projetos');
+  return projects.map((p) => ({ params: { id: p.id }, props: { project: p } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+const p = project.data;
+---
+<Base title={p.title} description={p.summary}>
+  <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8">
+    <a href="/projetos" class="text-sm text-muted hover:text-ink">← Projetos</a>
+    <div class="mt-8 flex flex-wrap items-center gap-4">
+      <span class="font-mono text-xs uppercase tracking-wider text-muted">{p.category}</span>
+      <Status status={p.status} />
+    </div>
+    <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{p.title}</h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted">{p.summary}</p>
+    <ul class="mt-6 flex flex-wrap gap-1.5" aria-label="Tecnologias">
+      {p.tech.map((t) => <li class="rounded border border-line px-2 py-0.5 font-mono text-xs text-muted">{t}</li>)}
+    </ul>
+    {p.github && <a href={p.github} class="mt-6 inline-block text-sm text-accent hover:underline">Ver no GitHub →</a>}
+    <div class="prose-pc mt-12 border-t border-line pt-10"><Content /></div>
+  </article>
+</Base>

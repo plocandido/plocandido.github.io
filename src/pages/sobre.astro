@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { site } from '../data/site';
+---
+<Base title="Sobre" description={`Sobre ${site.name}: trajetória em infraestrutura de TI e evolução para dados.`}>
+  <Section eyebrow="Sobre" title="Trajetória">
+    <div class="grid gap-12 lg:grid-cols-[1fr_280px]">
+      <div class="prose-pc">
+        <p><em>Texto profissional a preencher com informações confirmadas pelo Pedro: trajetória em infraestrutura, ambientes corporativos, monitoramento, governança de Power BI e Microsoft Fabric, automação e interesse em engenharia de dados.</em></p>
+      </div>
+      <div class="grid aspect-square place-items-center rounded-lg border border-dashed border-line font-mono text-sm text-muted" role="img" aria-label="Espaço reservado para foto">Foto</div>
+    </div>
+  </Section>
+  <Section id="experiencia" eyebrow="Experiência" title="Linha do tempo" class="border-t border-line">
+    <!-- Cada item: empresa, cargo, período, responsabilidades, tecnologias. Só dados confirmados. -->
+    <div class="rounded-lg border border-dashed border-line p-8 text-center text-sm text-muted">
+      Empresas, cargos e períodos entram aqui depois de confirmados.
+    </div>
+  </Section>
+</Base>

@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Status from './Status.astro';
+interface Props { project: CollectionEntry<'projetos'> }
+const { project } = Astro.props;
+const p = project.data;
+---
+<article class="group relative flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors hover:border-accent/60" data-category={p.category}>
+  <div class="mb-5 flex items-center justify-between gap-3">
+    <span class="font-mono text-xs uppercase tracking-wider text-muted">{p.category}</span>
+    <Status status={p.status} />
+  </div>
+  <h3 class="text-lg font-semibold leading-snug">
+    <a href={`/projetos/${project.id}`} class="after:absolute after:inset-0 focus-visible:outline-none">{p.title}</a>
+  </h3>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{p.summary}</p>
+  <ul class="mt-auto flex flex-wrap gap-1.5 pt-6" aria-label="Tecnologias">
+    {p.tech.map((t) => <li class="rounded border border-line px-2 py-0.5 font-mono text-[11px] text-muted">{t}</li>)}
+  </ul>
+</article>

@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { site } from '../data/site';
+const field = 'mt-2 block w-full rounded-md border border-line bg-surface px-3.5 py-2.5 text-sm placeholder:text-muted/70 focus:border-accent focus:outline-none';
+const enabled = Boolean(site.web3formsKey);
+---
+<Base title="Contato" description={`Entre em contato com ${site.name}.`}>
+  <Section eyebrow="Contato" title="Vamos conversar">
+    <div class="grid gap-12 lg:grid-cols-[1fr_300px]">
+      {enabled ? (
+        <form id="form-contato" class="grid gap-5 sm:grid-cols-2" novalidate>
+          <input type="hidden" name="access_key" value={site.web3formsKey} />
+          <input type="hidden" name="from_name" value="Portfólio" />
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="text-sm font-medium">Nome
+            <input name="name" required maxlength="100" autocomplete="name" class={field} />
+          </label>
+          <label class="text-sm font-medium">E-mail
+            <input name="email" type="email" required maxlength="200" autocomplete="email" class={field} />
+          </label>
+          <label class="text-sm font-medium">Empresa <span class="font-normal text-muted">(opcional)</span>
+            <input name="company" maxlength="100" autocomplete="organization" class={field} />
+          </label>
+          <label class="text-sm font-medium">Assunto
+            <input name="subject" required maxlength="150" class={field} />
+          </label>
+          <label class="text-sm font-medium sm:col-span-2">Mensagem
+            <textarea name="message" required minlength="10" maxlength="4000" rows="6" class={field}></textarea>
+          </label>
+          <p class="text-xs text-muted sm:col-span-2">Seus dados são usados só para responder a esta mensagem. Veja a <a href="/privacidade" class="underline">política de privacidade</a>.</p>
+          <div class="flex items-center gap-4 sm:col-span-2">
+            <button type="submit" class="inline-flex h-11 items-center rounded-md bg-brand px-6 text-sm font-medium text-white transition-colors hover:bg-accent disabled:opacity-60 dark:text-bg">Enviar mensagem</button>
+            <p id="form-status" role="status" aria-live="polite" class="text-sm"></p>
+          </div>
+        </form>
+      ) : (
+        <div class="rounded-lg border border-dashed border-line p-8 text-sm text-muted">
+          O formulário será ativado em breve. Enquanto isso, use os links ao lado.
+        </div>
+      )}
+      <aside class="space-y-4 text-sm">
+        <h2 class="font-semibold">Outros canais</h2>
+        <ul class="space-y-2 text-muted">
+          {site.links.linkedin && <li><a class="hover:text-ink" href={site.links.linkedin}>LinkedIn</a></li>}
+          {site.links.github && <li><a class="hover:text-ink" href={site.links.github}>GitHub</a></li>}
+          {site.links.email && <li><a class="hover:text-ink" href={`mailto:${site.links.email}`}>{site.links.email}</a></li>}
+          {site.links.whatsapp && <li><a class="hover:text-ink" href={`https://wa.me/${site.links.whatsapp}`}>WhatsApp</a></li>}
+        </ul>
+      </aside>
+    </div>
+  </Section>
+</Base>
+<script>
+  const form = document.getElementById('form-contato') as HTMLFormElement | null;
+  if (form) {
+    const status = document.getElementById('form-status')!;
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    let sending = false;
+    const say = (msg: string, ok: boolean) => { status.textContent = msg; status.className = `text-sm ${ok ? 'text-ok' : 'text-red-600 dark:text-red-400'}`; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      if (!form.checkValidity()) { form.reportValidity(); say('Confira os campos destacados.', false); return; }
+      sending = true; btn.disabled = true; say('Enviando…', true);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message);
+        form.reset();
+        say('Mensagem enviada. Obrigado, respondo em breve.', true);
+      } catch {
+        say('Não foi possível enviar agora. Tente de novo em instantes.', false);
+      } finally {
+        sending = false; btn.disabled = false;
+      }
+    });
+  }
+</script>
