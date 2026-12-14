@@ -5,8 +5,9 @@ import Section from '../components/Section.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { site } from '../data/site';
 import { areas, skillGroups } from '../data/skills';
+import Timeline from '../components/Timeline.astro';
 
-const featured = (await getCollection('projetos'))
+const featured = (await getCollection('projetos', (p) => import.meta.env.DEV || p.data.status !== 'rascunho'))
   .filter((p) => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
@@ -93,10 +94,9 @@ const btn = 'inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 
   </Section>
 
   <!-- Trajetória -->
-  <Section id="trajetoria" eyebrow="Trajetória" title="Experiência profissional" class="border-t border-line">
-    <div class="rounded-lg border border-dashed border-line p-8 text-center text-sm text-muted">
-      A linha do tempo entra aqui assim que empresas, cargos e períodos forem confirmados.
-    </div>
+  <Section id="trajetoria" eyebrow="Trajetória" title="Mais de 12 anos em ambientes corporativos" class="border-t border-line">
+<Timeline compact />
+    <a href="/sobre#experiencia" class="mt-8 inline-block text-sm text-accent hover:underline">Ver experiência completa →</a>
   </Section>
 
   <!-- CTA -->

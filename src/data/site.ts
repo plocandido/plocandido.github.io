@@ -1,18 +1,18 @@
 // Dados pessoais do site. Tudo marcado com TODO precisa ser confirmado pelo Pedro.
 export const site = {
-  name: 'Pedro', // TODO: nome completo como quer ser apresentado
+  name: 'Pedro Cândido',
   initials: 'PC',
   role: 'Analista de Infraestrutura de TI',
-  focus: ['Microsoft Fabric', 'Power BI', 'Data & Analytics', 'Observabilidade', 'Automação'],
+  focus: ['Monitoramento e observabilidade', 'ServiceNow CMDB e ITIL', 'Power BI e Microsoft Fabric', 'Automação', 'Engenharia de dados'],
   headline: 'Transformando infraestrutura, dados e tecnologia em soluções inteligentes.',
   summary:
-    'Atuação em infraestrutura de TI, observabilidade, Microsoft Fabric, Power BI e automação, conectando tecnologia, dados e eficiência operacional.',
+    'Mais de 12 anos em ambientes corporativos críticos. Hoje atuo com monitoramento e observabilidade, inventário de infraestrutura no ServiceNow e a plataforma Power BI e Microsoft Fabric.',
   description:
-    'Portfólio de Pedro: infraestrutura de TI, observabilidade, Microsoft Fabric, Power BI e automação.',
+    'Pedro Cândido, analista de infraestrutura de TI: monitoramento e observabilidade, ServiceNow CMDB, Power BI e Microsoft Fabric.',
   links: {
     github: 'https://github.com/plocandido',
-    linkedin: '', // TODO
-    email: '', // TODO
+    linkedin: 'https://www.linkedin.com/in/plocandido',
+    email: 'plo.candido@outlook.com',
     whatsapp: '', // opcional
   },
   // Coloque o PDF em public/curriculo.pdf e mude para true.

@@ -1,17 +1,24 @@
 ---
 title: Governança de Microsoft Fabric e Power BI
-summary: Administração de workspaces, RBAC, gateways, capacidade, monitoramento de consumo e governança de recursos.
+summary: Administração e governança da plataforma Fabric e Power BI na Neoenergia, com foco em controle de acesso, capacidade e otimização de uso.
 category: Power BI e Fabric
-tech: [Microsoft Fabric, Power BI, Power Query, DAX]
-status: rascunho
+tech: [Microsoft Fabric, Power BI, Gateways on-premises, RBAC, Power Automate]
+status: implementado
 featured: true
-order: 2
+order: 1
 ---
 
 ## Contexto
 
+Assumi a administração e a governança da plataforma Microsoft Fabric e Power BI na área de App & Services da Neoenergia e mantive essa responsabilidade ao passar para a área de monitoramento e observabilidade.
+
+## O que faço
+
+- Gestão de workspaces e controle de acessos (RBAC).
+- Monitoramento de capacidade, performance e consumo, com foco na otimização de uso.
+- Administração de gateways de dados on-premises e da integração com fontes corporativas.
+- Apoio à ingestão, transformação e modelagem de dados, para padronizar o ambiente analítico.
+
+## Aprendizados
+
 _A preencher pelo Pedro._
-
-## Resultados
-
-_Somente resultados comprovados. A preencher._

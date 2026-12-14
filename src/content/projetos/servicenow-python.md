@@ -4,8 +4,8 @@ summary: Automações com Python e APIs REST para extrair e processar informaç�
 category: Automação
 tech: [Python, ServiceNow, REST API, JSON]
 status: rascunho
-featured: true
-order: 3
+featured: false
+order: 7
 ---
 
 ## Contexto

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { categories } from '../../content.config';
-const projects = (await getCollection('projetos')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projetos', (p) => import.meta.env.DEV || p.data.status !== 'rascunho')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Projetos" description="Projetos de infraestrutura, dados, observabilidade e automação.">
   <Section eyebrow="Projetos" title="Catálogo de projetos">

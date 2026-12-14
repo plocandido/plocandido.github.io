@@ -1,21 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import Timeline from '../components/Timeline.astro';
 import { site } from '../data/site';
+import { about, education, certifications } from '../data/experience';
 ---
-<Base title="Sobre" description={`Sobre ${site.name}: trajetória em infraestrutura de TI e evolução para dados.`}>
-  <Section eyebrow="Sobre" title="Trajetória">
+<Base title="Sobre" description={`Sobre ${site.name}: mais de 12 anos em infraestrutura de TI, observabilidade, ServiceNow, Power BI e Fabric.`}>
+  <Section eyebrow="Sobre" title="Do suporte técnico à observabilidade e aos dados">
     <div class="grid gap-12 lg:grid-cols-[1fr_280px]">
       <div class="prose-pc">
-        <p><em>Texto profissional a preencher com informações confirmadas pelo Pedro: trajetória em infraestrutura, ambientes corporativos, monitoramento, governança de Power BI e Microsoft Fabric, automação e interesse em engenharia de dados.</em></p>
+        {about.map((p) => <p>{p}</p>)}
       </div>
       <div class="grid aspect-square place-items-center rounded-lg border border-dashed border-line font-mono text-sm text-muted" role="img" aria-label="Espaço reservado para foto">Foto</div>
     </div>
   </Section>
   <Section id="experiencia" eyebrow="Experiência" title="Linha do tempo" class="border-t border-line">
-    <!-- Cada item: empresa, cargo, período, responsabilidades, tecnologias. Só dados confirmados. -->
-    <div class="rounded-lg border border-dashed border-line p-8 text-center text-sm text-muted">
-      Empresas, cargos e períodos entram aqui depois de confirmados.
+    <Timeline />
+  </Section>
+  <Section id="formacao" eyebrow="Formação" title="Formação e certificações" class="border-t border-line">
+    <div class="grid gap-10 lg:grid-cols-[1fr_320px]">
+      <ul class="divide-y divide-line border-y border-line">
+        {education.map((e) => (
+          <li class="py-4">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <p class="font-medium">{e.title}</p>
+              <p class="shrink-0 font-mono text-xs text-muted">{e.period}</p>
+            </div>
+            <p class="text-sm text-muted">{e.org}</p>
+            {e.note && <p class="mt-1 text-sm text-muted">{e.note}</p>}
+          </li>
+        ))}
+      </ul>
+      <div class="self-start rounded-lg border border-line bg-surface p-6">
+        <h3 class="font-semibold">Certificações</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {certifications.map((c) => <li class="flex items-center gap-2.5"><span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>{c}</li>)}
+        </ul>
+      </div>
     </div>
   </Section>
 </Base>

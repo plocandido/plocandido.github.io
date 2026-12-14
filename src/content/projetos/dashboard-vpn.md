@@ -4,8 +4,8 @@ summary: Solução analítica para acompanhar conexões VPN, comportamento de ac
 category: Power BI e Fabric
 tech: [Power BI, Power Query, DAX, Modelagem de dados]
 status: rascunho
-featured: true
-order: 1
+featured: false
+order: 6
 ---
 
 ## Contexto

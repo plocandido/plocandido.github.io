@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Status from '../../components/Status.astro';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projetos');
+  const projects = await getCollection('projetos', (p) => import.meta.env.DEV || p.data.status !== 'rascunho');
   return projects.map((p) => ({ params: { id: p.id }, props: { project: p } }));
 }
 const { project } = Astro.props;

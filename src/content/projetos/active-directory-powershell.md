@@ -4,7 +4,7 @@ summary: Automação de tarefas administrativas, provisionamento de usuários e 
 category: Infraestrutura
 tech: [PowerShell, Active Directory, Windows Server]
 status: rascunho
-order: 4
+order: 8
 ---
 
 ## Contexto
