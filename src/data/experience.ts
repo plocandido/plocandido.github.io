@@ -78,21 +78,64 @@ export const jobs: Job[] = [
         bullets: [
           'Gestão de incidentes e requisições com base em ITIL e cumprimento de SLA.',
           'Suporte a sistemas críticos e microinformática; troubleshooting em redes LAN, Wi-Fi e VPN.',
+          'Suporte técnico em audiências e eventos.',
         ],
       },
     ],
   },
   {
-    company: 'Início de carreira em suporte técnico',
+    company: 'Digicontrol',
     roles: [
       {
-        title: 'Digicontrol · STI/UFRN · TP · IFRN',
-        period: '2013 – 2017',
-        place: 'Natal e São Gonçalo do Amarante, RN',
+        title: 'Técnico de suporte',
+        period: 'mai 2016 – jan 2017',
+        place: 'Natal, RN',
         bullets: [
-          'Suporte técnico nacional às máquinas de cartão da Rede (Itaú Unibanco): POS, PINPAD e aplicações de pagamento.',
-          'Manutenção de equipamentos, ativos de rede e cabeamento estruturado.',
-          'Implantação e documentação do sistema de chamados GLPI no IFRN.',
+          'Atendimento técnico a clientes por telefone e e-mail.',
+          'Suporte remoto a equipamentos (rádios e computadores), com diagnóstico e resolução de problemas.',
+          'Gestão do ciclo de chamados técnicos e apoio a processos administrativos.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'Superintendência de Tecnologia da Informação – UFRN',
+    roles: [
+      {
+        title: 'Técnico de suporte',
+        period: 'abr 2015 – jan 2017',
+        place: 'Natal, RN',
+        bullets: [
+          'Instalação, manutenção e configuração de equipamentos.',
+          'Suporte a ativos de rede e cabeamento estruturado, e apoio à operação da infraestrutura institucional.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'TP',
+    roles: [
+      {
+        title: 'Técnico de suporte',
+        period: 'ago 2014 – set 2015',
+        place: 'Natal, RN',
+        bullets: [
+          'Suporte técnico nacional às máquinas de cartão da Rede (Itaú Unibanco): atendimento remoto e resolução de incidentes em POS, PINPAD e aplicações de pagamento.',
+        ],
+      },
+    ],
+  },
+  {
+    company: 'IFRN',
+    roles: [
+      {
+        title: 'Técnico de laboratório de informática',
+        period: 'out 2013 – mar 2014',
+        place: 'São Gonçalo do Amarante, RN',
+        bullets: [
+          'Manutenção e configuração de equipamentos de TI.',
+          'Administração de ativos de rede e cabeamento estruturado do campus.',
+          'Implantação e documentação do sistema de chamados GLPI.',
         ],
       },
     ],
@@ -101,7 +144,7 @@ export const jobs: Job[] = [
 
 export const education = [
   { title: 'Pós-graduação em Engenharia e Arquitetura de Dados', org: 'XP Educação', period: '2024 – 2025' },
-  { title: 'Pós-graduação em Engenharia e Arquitetura de Dados com IA', org: 'XP Educação', period: '2024 – 2025', note: 'Projeto aplicado em automação de monitoramento de acesso remoto (Conceito A).' },
+  { title: 'Pós-graduação em Engenharia e Arquitetura de Dados com IA', org: 'XP Educação', period: '2024 – 2025', note: 'Projeto aplicado: dashboard de monitoramento de acesso remoto (VPN), conceito A.' },
   { title: 'Licenciatura em Computação', org: 'Ufersa', period: '2014 – 2017' },
   { title: 'Técnico em Redes de Computadores', org: 'IFRN', period: '2012 – 2013' },
   { title: 'Formação Avançada em Automação Industrial', org: 'IMD/UFRN', period: '2013' },

@@ -4,7 +4,7 @@ summary: Migração do datacenter do Sesc RN para ambiente VMware em alta dispon
 category: Infraestrutura
 tech: [VMware ESXi, vCenter, Windows Server, Linux, Veeam]
 status: implementado
-order: 4
+order: 5
 ---
 
 ## Contexto

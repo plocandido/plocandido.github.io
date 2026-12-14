@@ -1,29 +1,25 @@
 ---
-title: Dashboard de monitoramento de VPN
-summary: Solução analítica para acompanhar conexões VPN, comportamento de acesso, conformidade com regras de trabalho remoto e indicadores gerenciais.
+title: Monitoramento de acesso remoto (VPN) com Power BI
+summary: Projeto aplicado da pós-graduação em Engenharia e Arquitetura de Dados com IA (XP Educação). Solução analítica para acompanhar conexões VPN, comportamento de acesso e conformidade com regras de trabalho remoto. Conceito A.
 category: Power BI e Fabric
 tech: [Power BI, Power Query, DAX, Modelagem de dados]
-status: rascunho
+status: laboratorio
 featured: false
-order: 6
+order: 4
 ---
 
 ## Contexto
 
-_A preencher pelo Pedro._
+Projeto aplicado da pós-graduação em Engenharia e Arquitetura de Dados com IA, na XP Educação, avaliado com conceito A.
 
-## Problema
+## Objetivo
 
-_A preencher._
+Automatizar o monitoramento de acesso remoto: identificar conexões VPN, comportamento de acesso, conformidade com as regras de trabalho remoto e gerar indicadores gerenciais.
 
-## Solução
+## Arquitetura e implementação
 
-_A preencher._
-
-## Resultados
-
-_Somente resultados comprovados. A preencher._
+_A preencher pelo Pedro: fontes de dados, etapas de tratamento, modelo e principais visuais (sem dados internos)._
 
 ## Aprendizados
 
-_A preencher._
+_A preencher pelo Pedro._
