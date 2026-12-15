@@ -38,10 +38,6 @@ O trabalho foi dividido em três sprints, com backlog acompanhado num quadro Kan
 - **Sprint 2:** fluxo no Power Automate, conexão do Power BI ao AD e à pasta, e ETL completo em linguagem M (tipos, duração das sessões, semana e mês, junção com dados do usuário e do gestor).
 - **Sprint 3:** dashboard com filtros por gestor, usuário e data, e atualização agendada no Power BI Service.
 
-![Modelo de dados: tabela de usuários do AD relacionada um-para-muitos com a tabela de sessões VPN, mais tabelas de medidas e de data de atualização](./vpn/modelo.png)
-
-![Dashboard no Power BI com horas e dias de conexão por usuário ao longo dos meses](./vpn/dashboard.png)
-
 Na simulação, o firewall foi substituído por um `.csv` com os mesmos campos, o SharePoint pelo OneDrive e o AD real pelo domínio de uma empresa fictícia.
 
 ## Resultados no ambiente simulado
