@@ -9,7 +9,7 @@ order: 6
 
 ## Contexto
 
-Duas pós-graduações pela XP Educação (2024 a 2025): Engenharia e Arquitetura de Dados, e Engenharia e Arquitetura de Dados com IA. O projeto aplicado foi o [monitoramento de acesso remoto (VPN) com Power BI](/projetos/dashboard-vpn), avaliado com conceito A.
+Duas pós-graduações pela XP Educação (2024 a 2025): Engenharia e Arquitetura de Dados, e Engenharia e Arquitetura de Dados com IA. O projeto aplicado foi o [automação do monitoramento de acesso remoto (VPN)](/projetos/dashboard-vpn), avaliado com conceito A.
 
 ## Temas estudados
 

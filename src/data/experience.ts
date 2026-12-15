@@ -144,7 +144,7 @@ export const jobs: Job[] = [
 
 export const education = [
   { title: 'Pós-graduação em Engenharia e Arquitetura de Dados', org: 'XP Educação', period: '2024 – 2025' },
-  { title: 'Pós-graduação em Engenharia e Arquitetura de Dados com IA', org: 'XP Educação', period: '2024 – 2025', note: 'Projeto aplicado: dashboard de monitoramento de acesso remoto (VPN), conceito A.' },
+  { title: 'Pós-graduação em Engenharia e Arquitetura de Dados com IA', org: 'XP Educação', period: '2024 – 2025', note: 'Projeto aplicado: automação do monitoramento de acesso remoto (VPN), conceito A.' },
   { title: 'Licenciatura em Computação', org: 'Ufersa', period: '2014 – 2017' },
   { title: 'Técnico em Redes de Computadores', org: 'IFRN', period: '2012 – 2013' },
   { title: 'Formação Avançada em Automação Industrial', org: 'IMD/UFRN', period: '2013' },
