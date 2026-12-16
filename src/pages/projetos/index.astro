@@ -8,10 +8,10 @@ const projects = (await getCollection('projetos', (p) => import.meta.env.DEV || 
 ---
 <Base title="Projetos" description="Projetos de infraestrutura, dados, observabilidade e automação.">
   <Section eyebrow="Projetos" title="Catálogo de projetos">
-    <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+    {projects.length > 1 && <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
       <button type="button" data-filter="" aria-pressed="true" class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink">Todos</button>
-      {categories.map((c) => <button type="button" data-filter={c} aria-pressed="false" class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink">{c}</button>)}
-    </div>
+      {categories.filter((c) => projects.some((p) => p.data.category === c)).map((c) => <button type="button" data-filter={c} aria-pressed="false" class="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-muted transition-colors hover:text-ink aria-pressed:border-ink aria-pressed:text-ink">{c}</button>)}
+    </div>}
     <ul id="lista" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((p) => <li data-category={p.data.category}><ProjectCard project={p} /></li>)}
     </ul>

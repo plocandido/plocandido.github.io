@@ -5,8 +5,8 @@ problem: Consolidação manual de relatórios de VPN e AD em planilhas, lenta, s
 category: Power BI e Fabric
 tech: [Power BI, Power Query (M), Power Automate, SharePoint, Active Directory, Gateway on-premises]
 status: laboratorio
-featured: false
-order: 4
+featured: true
+order: 1
 ---
 
 > Projeto acadêmico em ambiente simulado. A empresa, os usuários e os dados mostrados são fictícios, como definido no próprio projeto.

@@ -71,9 +71,9 @@ const btn = 'inline-flex h-11 items-center justify-center gap-2 rounded-md px-5 
   </Section>
 
   <!-- Projetos -->
-  <Section id="projetos" eyebrow="Projetos em destaque" title="Trabalhos selecionados" class="border-t border-line">
+  <Section id="projetos" eyebrow="Projetos" title="Trabalho em destaque" class="border-t border-line">
     <a slot="aside" href="/projetos" class="text-sm text-accent hover:underline">Ver todos os projetos →</a>
-    <div class="grid gap-5 md:grid-cols-3">
+    <div class="grid gap-5 md:grid-cols-2">
       {featured.map((p) => <ProjectCard project={p} />)}
     </div>
   </Section>
